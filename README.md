@@ -159,7 +159,6 @@ reproducible.
 
 ## Referencias
 
-- [Novedades de Aspire 17.0](https://aspire.dev/whats-new/aspire-17/)
 - [AppHost](https://aspire.dev/get-started/app-host/)
 - [Integración PostgreSQL](https://aspire.dev/integrations/databases/postgres/postgres-host/)
 - [Cliente PostgreSQL](https://aspire.dev/integrations/databases/postgres/postgres-connect/)

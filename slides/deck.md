@@ -5,10 +5,10 @@ paginate: true
 transition: fade
 size: 16:9
 lang: es-ES
-title: "Aspire: de cero a las últimas novedades de Aspire 17.0"
-description: "Introducción a Aspire, demo progresiva con dos APIs, PostgreSQL y Redis, y novedades de Aspire 17.0. .NET Conf 2026 en español."
-header: '<span class="event-mark">.NET Conf <strong>2026</strong></span>'
-footer: "Emiliano Montesdeoca · .NET Conf 2026 (En Español)"
+title: "Desarrollo cloud native con Aspire, sin YAML hasta el final!"
+description: "Aplicación distribuida con API .NET, frontend Node, worker Python, PostgreSQL y Redis; ejecución local y despliegue a Azure Container Apps con Aspire."
+header: '<span class="event-mark">Azure Cloud Lab <strong>2026</strong></span>'
+footer: "Emiliano Montesdeoca · Azure Cloud Lab 2026"
 style: |
   @font-face {
     font-family: "Space Grotesk";
@@ -164,11 +164,6 @@ style: |
   }
   section .architecture .resource small { color: var(--net-muted); font-size: 0.58em; }
   section .architecture .arrow { color: var(--net-purple); font-size: 1.5em; font-weight: 700; }
-  section .new17 .eyebrow { color: var(--net-purple); font-size: 0.65em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-  section.compact { font-size: 23px; line-height: 1.28; }
-  section.compact h2 { margin-bottom: 0.38em; }
-  section.compact li { margin: 0.2em 0; }
-  section.compact table { font-size: 0.67em; margin-bottom: 0.45em; }
   section .highlight { color: var(--net-cyan-text); font-weight: 700; }
   section blockquote { border-left: 5px solid var(--net-cyan); padding-left: 0.7em; color: #3d464c; }
   section table { font-size: 0.7em; width: 100%; }
@@ -181,22 +176,19 @@ style: |
 <!-- _class: lead -->
 <!-- _paginate: false -->
 
-<h1 class="cover-title">Aspire: de cero a las últimas novedades de Aspire 17.0</h1>
+<h1 class="cover-title">Desarrollo cloud native con Aspire, sin YAML hasta el final!</h1>
 
 ## Dos APIs, una base de datos, Redis y un modelo mental que escala
 
 **Emiliano Montesdeoca del Puerto**
 
-<p class="event-name">.NET Conf 2026 (En Español) · Virtual DEV Show · 25 de noviembre · 16:00</p>
+<p class="event-name">Azure Cloud Lab 2026 · 1 de diciembre · 16:00 hora local / 17:00 CET</p>
 
 <!--
 TIEMPO: 0:00 – 0:30
 
-Dar la bienvenida al evento y presentar la promesa: empezar con una carpeta vacía, construir una
-aplicación distribuida muy pequeña y, después, recorrer lo nuevo de Aspire 17.0.
-
-Aclarar una cosa importante: la sesión propuesta originalmente decía Aspire 13.6. Entre el envío y
-el evento salió Aspire 17.0, así que hoy mostramos la versión vigente.
+Dar la bienvenida al evento y presentar la promesa: modelar en código una aplicación distribuida,
+ejecutarla en local con el Dashboard y llevarla a Azure Container Apps sin empezar escribiendo YAML.
 -->
 
 ---
@@ -419,242 +411,6 @@ No hay que mostrar comandos en las slides; el guion privado completo está en DE
 
 ---
 
-<!-- _class: lead new17 -->
-<!-- _paginate: false -->
-
-<h1>Aspire 17.0</h1>
-
-## Lo que cambia después de 13.6
-
-<!--
-TIEMPO: 41:30 – 42:00
-
-Transición explícita: hasta ahora era una demo válida para entender Aspire. Lo siguiente viene del
-release publicado el 17 de noviembre de 2026.
--->
-
----
-
-<!-- _class: new17 -->
-
-<p class="eyebrow">Novedad 1</p>
-
-## Dashboard rediseñado
-
-- Página inicial en **tabla de recursos**
-- Vista **All resources** con salud, errores, p95 y actividad
-- Grafo de dependencias junto al recurso seleccionado
-- Página propia de **Terminals**
-- Métricas como tarjetas con sparklines
-- Exportación del grafo a Mermaid
-
-```bash
-aspire describe --format mermaid
-```
-
-<!--
-TIEMPO: 42:00 – 43:30
-
-Conectar el Dashboard visto en la demo con las mejoras. Mencionar que la experiencia anterior puede
-estar disponible temporalmente en Settings. El grafo Mermaid se puede pegar en documentación o PRs.
--->
-
----
-
-<!-- _class: new17 -->
-
-<p class="eyebrow">Novedad 2</p>
-
-## La CLI se convierte en una superficie de trabajo
-
-- Autocompletado para Bash, Fish, PowerShell y Zsh
-- Secretos separados por entorno
-- Fuentes de plantillas, integraciones y skills para equipos
-- `aspire update --self` y `aspire update`
-- Complemento de bandeja en vista previa para AppHosts locales
-
-```bash
-aspire completions script bash > aspire-completion.bash
-aspire secret set Parameters:password \
-  --environment production \
-  --envvar DATABASE_PASSWORD
-```
-
-<!--
-TIEMPO: 43:30 – 45:00
-
-No mostrar todos. Destacar que la CLI ya no es solo new/run: también administra plantillas, fuentes,
-secretos y actualizaciones. “Tray” sigue siendo preview.
--->
-
----
-
-<!-- _class: new17 -->
-
-<p class="eyebrow">Novedad 3</p>
-
-## Go AppHosts en vista previa
-
-- Sin feature flag de Go
-- Plantillas `aspire-go-empty` y `aspire-go-starter`
-- Debug en VS Code con Delve
-- `aspire doctor` comprueba Go 1.26+
-- Exportación y búsqueda del SDK de Go
-
-Java, Python y Rust continúan con características polyglot experimentales.
-
-<!--
-TIEMPO: 45:00 – 46:00
-
-La gran noticia es Go AppHost, no que toda la plataforma polyglot sea estable. Java, Python y Rust
-siguen siendo previews/experimentales. Separar claramente el estado de disponibilidad.
--->
-
----
-
-<!-- _class: new17 -->
-
-<p class="eyebrow">Novedad 4</p>
-
-## VS Code: depurar y entender sin reiniciar
-
-- Adjuntar el depurador a recursos .NET y Go ya arrancados
-- Herramientas para que agentes de código consulten estado seguro
-- Explicar el último fallo de arranque
-- Abrir Dashboard y Output desde la herramienta
-- Saber si Hot Reload aplica al recurso
-
-<p class="small">Los resultados evitan exponer tokens, URLs privadas, variables y logs completos.</p>
-
-<!--
-TIEMPO: 46:00 – 47:00
-
-Conectar con la experiencia de desarrollo actual, sin prometer que un agente corrige todo. La
-extensión ofrece contexto acotado y acciones explícitas; no sustituye el control del desarrollador.
--->
-
----
-
-<!-- _class: new17 -->
-
-<p class="eyebrow">Novedad 5</p>
-
-## AppHost 17: menos experimental, más explícito
-
-- Mínimo del AppHost: **.NET 10**
-- `AddDotnetProject` establece el modelo por ruta recomendado
-- `Aspire.AppHost.Sdk` queda obsoleto, no eliminado
-- Parámetros opcionales con `AsOptional()`
-- Orígenes del navegador para CORS y redirecciones
-- Muchas APIs dejan de requerir supresiones experimentales
-
-```csharp
-var messagePrefix = builder
-    .AddParameter("message-prefix")
-    .AsOptional();
-```
-
-<!--
-TIEMPO: 47:00 – 48:30
-
-Explicar que .NET 10 es el mínimo del AppHost; no obliga a que todos los workloads sean .NET 10.
-Aspire 17 hace explícitos los cambios necesarios antes de actualizar: modelo de proyecto y SDK del
-AppHost.
--->
-
----
-
-<!-- _class: new17 -->
-
-<p class="eyebrow">Novedad 6</p>
-
-## Integraciones y despliegue
-
-<div class="card-grid">
-  <div class="card">
-    <h3>Microsoft Entra ID · vista previa</h3>
-    <p>Registros de aplicaciones y referencias para los consumidores.</p>
-  </div>
-  <div class="card">
-    <h3>Azure API Management · vista previa</h3>
-    <p>Modelar APIs, backends y políticas como recurso de despliegue.</p>
-  </div>
-  <div class="card">
-    <h3>Azure AI clients</h3>
-    <p>Nuevos paquetes sobre el SDK oficial de OpenAI.</p>
-  </div>
-  <div class="card">
-    <h3>Kubernetes · estable</h3>
-    <p>Hosting y Azure Kubernetes en versión estable; requiere Helm 4.</p>
-  </div>
-</div>
-
-<!--
-TIEMPO: 48:30 – 50:00
-
-API Management es deployment-only; en aspire run los servicios pueden funcionar sin él. Kubernetes
-está estable como paquete, aunque algunas APIs, como persistent volumes, siguen experimentales.
--->
-
----
-
-<!-- _class: new17 compact -->
-
-<p class="eyebrow">Novedad 7</p>
-
-## Imágenes y migraciones que te afectan
-
-| Integración | Aspire 13.6 | Aspire 17.0 |
-|---|---:|---:|
-| PostgreSQL | 18.3 | **18.6** |
-| Redis | 8.6 | **8.10** |
-| MongoDB | 8.3 | **9.0** |
-| pgAdmin | 9.15 | **9.19** |
-
-Cambios incompatibles a revisar:
-
-- `AddProject<T>` queda obsoleto, preferir `AddDotnetProject`
-- `Aspire.AppHost.Sdk` queda obsoleto
-- clientes legacy de RabbitMQ y MongoDB eliminados
-- paquetes de Azure AI antiguos reemplazados
-- banderas de características polyglot renombradas
-
-<!--
-TIEMPO: 50:00 – 51:30
-
-Advertir especialmente sobre MongoDB 9.0 en volúmenes persistentes: revisar sus notas o fijar la
-versión anterior con WithImageTag. No actualizar blind a la imagen latest; Aspire 17 fija versiones
-predeterminadas conocidas.
--->
-
----
-
-## Actualizar sin perder el control
-
-```bash
-aspire update --self
-aspire update
-```
-
-Después:
-
-1. Leer los breaking changes
-2. Quitar supresiones de APIs ya estables
-3. Reemplazar `AddProject<T>` por `AddDotnetProject`
-4. Migrar `Aspire.AppHost.Sdk` cuando toque
-5. Compilar, ejecutar y revisar la publicación
-
-<p class="small">El cambio de versión es también un cambio de contrato de desarrollo.</p>
-
-<!--
-TIEMPO: 51:30 – 52:30
-
-No recomendar ejecutar update sin leer los cambios. El CLI automatiza paquetes; el AppHost requiere
-revisión porque algunas migraciones no son automáticas.
--->
-
----
-
 ## Cuándo encaja Aspire
 
 <div class="cols">
@@ -682,7 +438,7 @@ revisión porque algunas migraciones no son automáticas.
 </div>
 
 <!--
-TIEMPO: 52:30 – 53:30
+TIEMPO: 42:00 – 43:00
 
 No vender Aspire como requisito universal. Es especialmente útil cuando la complejidad ya está en la
 composición. La demo usa cuatro dependencias para hacerlo visible con poco código.
@@ -694,7 +450,7 @@ composición. La demo usa cuatro dependencias para hacerlo visible con poco cód
 
 1. **Modela la aplicación**, no solo cada proyecto.
 2. **Usa las mismas relaciones** para arrancar, observar y publicar.
-3. **Prueba Aspire 17 sobre un problema real** antes de rediseñar el sistema.
+3. **Prueba Aspire sobre un problema real** antes de rediseñar el sistema.
 
 ```bash
 dotnet new aspire
@@ -704,7 +460,7 @@ aspire run
 <p class="small">Guion completo: <code>DEMO.md</code> · Código final: <code>src/</code></p>
 
 <!--
-TIEMPO: 53:30 – 55:00
+TIEMPO: 43:00 – 44:30
 
 Cerrar el contenido antes de las preguntas. Si el formato real reserva cinco minutos, arrancar Q&A
 al minuto 55; estas frases deben poder omitirse sin perder el mensaje.
@@ -724,22 +480,19 @@ al minuto 55; estas frases deben poder omitirse sin perder el mensaje.
 linkedin.com/in/emimontesdeoca · @emimontesdeocaa
 
 <p class="small">
-  <a href="https://aspire.dev/whats-new/aspire-17/">Notas de Aspire 17.0</a> ·
-  <a href="https://www.meetup.com/virtualdevshow/events/316451194/">Evento</a>
+  <a href="https://www.youtube.com/watch?v=5K1D3exiClY">YouTube</a> ·
+  <a href="https://www.linkedin.com/events/7531709180458520576?viewAsMember=true">LinkedIn</a> ·
+  <a href="https://www.azurecloudlab.net/">Azure Cloud Lab 2026</a>
 </p>
 
 <!--
-TIEMPO: 55:00 – 60:00
+TIEMPO: 44:30 – 60:00
 
 Preguntas previsibles:
-- ¿Aspire necesita .NET 11? No. Aspire 17 requiere como mínimo .NET 10 para el AppHost; los workloads
-  pueden usar otros lenguajes y frameworks.
 - ¿Puedo usar Aspire sin Azure? Sí. La demo es 100 % local y se publica a Docker Compose.
 - ¿Sustituye a Docker Compose? Puede publicar uno, pero su valor principal es el modelo unificado.
 - ¿Aspire es solo local? No. También modela y publica destinos de despliegue; el Dashboard puede
   incluirse en artefactos de Compose y Kubernetes.
-- ¿Qué pasa con Aspire 13.6? Es una versión anterior. Para una sesión nueva conviene enseñar 17.0 y
-  seguir la guía de actualización.
 - ¿Por qué no EF Core? Para mantener la demo mínima y enseñar la integración de conexión Npgsql.
 
 Si no se conoce una respuesta: anotarla y responder después con la documentación oficial enlazada.
